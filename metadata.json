@@ -1,0 +1,6 @@
+{
+  "name": "Bandırma Vapuru ile Kurtuluş Yolculuğu",
+  "description": "4. sınıf Sosyal Bilgiler Millî Mücadele konusu için Türkiye haritası üzerinde sürükle-bırak mekanikli, sesli ve çocuk dostu etkileşimli eğitim oyunu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

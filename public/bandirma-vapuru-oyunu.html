@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bandırma Vapuru ile Kurtuluş Yolculuğu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf6ee;
+      --card: #fffdf8;
+      --border: #e5d8bd;
+      --ink: #1e293b;
+      --muted: #526071;
+      --crimson: #c8102e;
+      --crimson-dark: #9a0b22;
+      --emerald: #0d8a6a;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(185, 164, 128, 0.24) 1.25px, transparent 1.25px),
+        linear-gradient(to bottom, rgba(255,255,255,0.45), rgba(243,232,210,0.22));
+      background-size: 24px 24px, 100% 100%;
+      overscroll-behavior-y: contain;
+    }
+    h1, h2, h3, .display { font-family: "Baloo 2", "Nunito", "Segoe UI", sans-serif; }
+    .hidden { display: none !important; }
+    .btn {
+      font-family: "Baloo 2", "Nunito", sans-serif;
+      font-weight: 700;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      padding: 12px 26px;
+      font-size: 1.15rem;
+      box-shadow: 0 5px 0 var(--crimson-dark);
+    }
+    .btn-primary:hover { background: #a80d26; }
+    .btn-soft {
+      background: #f3e8d2;
+      color: var(--ink);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+    }
+    .btn-soft:hover { background: #e8d7b7; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+    }
+    .btn-ghost:hover { background: #f3e8d2; color: var(--ink); }
+
+    /* Start Screen */
+    #start-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .start-card {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(82,64,40,0.12);
+    }
+    .start-stripe { height: 10px; background: var(--crimson); }
+    .start-body { padding: 28px 32px 32px; }
+    .start-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .start-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .start-grid { grid-template-columns: 1fr; }
+      .start-body { padding: 20px; }
+    }
+    .start-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .start-desc {
+      color: var(--muted);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .level-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 480px) { .level-choices { grid-template-columns: 1fr; } }
+    .level-opt {
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .level-opt.active {
+      border-color: var(--crimson);
+      background: #fff5f6;
+    }
+    .level-opt strong { display: block; font-family: "Baloo 2", sans-serif; font-size: 1.12rem; color: var(--ink); }
+    .level-opt span { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+    .cover-art {
+      border-radius: 20px;
+      background: #cde7f5;
+      border: 2px solid #a8cee3;
+      overflow: hidden;
+    }
+
+    /* Game Screen */
+    #game-screen {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 100vh;
+    }
+    .hud {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hud-left, .hud-center, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hud-title { font-family: "Baloo 2", sans-serif; font-size: 1.1rem; font-weight: 800; }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+    }
+    .progress-bar {
+      width: 160px;
+      height: 12px;
+      background: #ede4d3;
+      border: 1px solid #dfd1b8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      transition: width 0.28s ease;
+    }
+    .score-val {
+      font-family: "Baloo 2", sans-serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .map-stage {
+      flex: 1;
+      min-height: 290px;
+      max-height: 61vh;
+      background: #cde7f5;
+      border: 1.5px solid #a8cee3;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 2px 10px rgba(30,64,95,0.08);
+    }
+    #turkey-map { width: 100%; height: 100%; display: block; user-select: none; }
+
+    .feedback-bar {
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .feedback-bar.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .feedback-bar.hint { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .feedback-title { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.2; }
+    .feedback-msg { font-size: 0.9rem; font-weight: 700; opacity: 0.92; margin-top: 2px; }
+
+    .tray {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+    .tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .cards-city {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cards-event {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .drag-card {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      border: 2px solid #dfd2ba;
+      background: #fff;
+      border-radius: 15px;
+      cursor: grab;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 3px 0 #d7c8ae;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .drag-card:hover { border-color: var(--crimson); transform: translateY(-2px); }
+    .drag-card.selected {
+      border-color: var(--crimson);
+      background: #fff5f6;
+      color: var(--crimson);
+      box-shadow: 0 4px 0 var(--crimson);
+    }
+    .drag-card.dragging { opacity: 0.28; }
+    .drag-card.city {
+      font-family: "Baloo 2", sans-serif;
+      font-size: 1.15rem;
+      padding: 10px 20px;
+    }
+    .drag-card.event {
+      font-size: 0.88rem;
+      line-height: 1.35;
+      padding: 11px 13px;
+      text-align: left;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    #drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 900;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      border: 2px solid var(--crimson);
+      background: #fffdf8;
+      border-radius: 14px;
+      box-shadow: 0 12px 26px rgba(30,41,59,0.22);
+      font-weight: 800;
+      color: var(--crimson);
+      padding: 10px 18px;
+      max-width: 240px;
+      font-size: 0.92rem;
+    }
+    #drag-ghost.city {
+      font-family: "Baloo 2", sans-serif;
+      font-size: 1.18rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 700;
+      background: rgba(30,41,59,0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.25);
+      animation: popSettle 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .modal-card h2 { font-size: 1.85rem; line-height: 1.15; margin-bottom: 8px; }
+    .modal-card p { font-size: 0.98rem; color: var(--muted); font-weight: 700; margin-bottom: 16px; }
+    .score-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 12px 0;
+      margin-bottom: 18px;
+      border-top: 1px solid #ebe1ce;
+      border-bottom: 1px solid #ebe1ce;
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 800;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1.5deg); }
+      40% { transform: translateX(7px) rotate(1.5deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.44s ease both; border-color: #f59e0b !important; background: #fffbeb !important; }
+    @keyframes popSettle {
+      0% { transform: scale(0.76); opacity: 0.4; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .dash-flow { animation: dashFlow 1.2s linear infinite; }
+    @keyframes shipRock {
+      0%, 100% { transform: translateY(0px) rotate(-1.4deg); }
+      50% { transform: translateY(-2.5px) rotate(1.4deg); }
+    }
+    .ship-rock { animation: shipRock 2.2s ease-in-out infinite; }
+    @keyframes smokeRise {
+      0% { transform: translate(0,0) scale(0.6); opacity: 0.8; }
+      100% { transform: translate(-8px,-15px) scale(1.5); opacity: 0; }
+    }
+    .smoke-1 { animation: smokeRise 1.4s ease-out infinite; }
+    .smoke-2 { animation: smokeRise 1.4s ease-out 0.7s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .shake, .dash-flow, .ship-rock, .smoke-1, .smoke-2, .modal-card { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- START SCREEN -->
+  <section id="start-screen">
+    <div class="start-card">
+      <div class="start-stripe"></div>
+      <div class="start-body">
+        <div class="start-top">
+          <div class="eyebrow">
+            <svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true" style="border-radius:2px">
+              <rect width="30" height="20" fill="#C8102E"/>
+              <circle cx="11.2" cy="10" r="5.2" fill="#fff"/>
+              <circle cx="12.5" cy="10" r="4.15" fill="#C8102E"/>
+              <polygon fill="#fff" transform="translate(18.6,10) rotate(-18) scale(0.95)" points="0,-3 0.85,-0.95 3,-0.95 1.28,0.45 1.9,2.6 0,1.25 -1.9,2.6 -1.28,0.45 -3,-0.95 -0.85,-0.95"/>
+            </svg>
+            <span>4. Sınıf Sosyal Bilgiler · Millî Mücadele</span>
+          </div>
+          <button type="button" class="btn btn-ghost" id="btn-mute-start">🔊 Ses Açık</button>
+        </div>
+
+        <div class="start-grid">
+          <div>
+            <h1 class="start-title">Bandırma Vapuru ile Kurtuluş Yolculuğu</h1>
+            <p class="start-desc">
+              İstanbul’dan Samsun’a ve Ankara’ya uzanan 7 duraklı tarihi rotayı Türkiye haritası üzerinde sürükle-bırak ile keşfet!
+            </p>
+            <div class="level-choices">
+              <button type="button" class="level-opt active" data-start-level="1">
+                <strong>1. Seviye</strong>
+                <span>Şehirleri Rotaya Yerleştir</span>
+              </button>
+              <button type="button" class="level-opt" data-start-level="2">
+                <strong>2. Seviye</strong>
+                <span>Tarihi Olayları Eşleştir</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-start">Oyuna Başla →</button>
+          </div>
+          <div class="cover-art">
+            <svg viewBox="0 0 320 220" width="100%" height="100%" aria-hidden="true">
+              <rect width="320" height="220" fill="#cde7f5"/>
+              <circle cx="255" cy="48" r="24" fill="#fde68a"/>
+              <circle cx="255" cy="48" r="15" fill="#f59e0b"/>
+              <path d="M 0 176 Q 60 150 120 165 T 240 152 Q 285 142 320 160 L 320 220 L 0 220 Z" fill="#e8d5b0" stroke="#b9a480" stroke-width="2"/>
+              <path d="M 0 164 Q 40 154 80 164 T 160 164 T 240 164 T 320 164 L 320 220 L 0 220 Z" fill="#63aad0" opacity="0.5"/>
+              <g transform="translate(158, 132)" class="ship-rock">
+                <circle cx="-12" cy="-58" r="10" fill="#fff" opacity="0.86" class="smoke-1"/>
+                <circle cx="-26" cy="-72" r="12" fill="#f1f5f9" opacity="0.72" class="smoke-2"/>
+                <line x1="32" y1="-8" x2="32" y2="-56" stroke="#473322" stroke-width="3.5"/>
+                <polygon points="32,-56 64,-45 32,-34" fill="#c8102e"/>
+                <circle cx="42" cy="-45" r="4" fill="#fff"/>
+                <circle cx="44" cy="-45" r="3.2" fill="#c8102e"/>
+                <line x1="-42" y1="-8" x2="-42" y2="-40" stroke="#473322" stroke-width="3"/>
+                <rect x="-12" y="-50" width="22" height="34" rx="2.5" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+                <rect x="-12" y="-36" width="22" height="9" fill="#d97706"/>
+                <rect x="-46" y="-20" width="68" height="22" rx="4" fill="#fffdf8" stroke="#64748b" stroke-width="2"/>
+                <circle cx="-30" cy="-9" r="4" fill="#38bdf8"/>
+                <circle cx="-12" cy="-9" r="4" fill="#38bdf8"/>
+                <circle cx="6" cy="-9" r="4" fill="#38bdf8"/>
+                <path d="M -68 2 L 64 2 C 74 2 80 7 84 12 L 62 32 L -56 32 L -68 2 Z" fill="#243447" stroke="#0f172a" stroke-width="2"/>
+                <line x1="-63" y1="14" x2="74" y2="14" stroke="#c8102e" stroke-width="4"/>
+                <text x="0" y="26" font-size="8.5" font-weight="800" fill="#fef3c7" text-anchor="middle" letter-spacing="1.6">BANDIRMA</text>
+              </g>
+              <path d="M 0 190 Q 40 182 80 190 T 160 190 T 240 190 T 320 190 L 320 220 L 0 220 Z" fill="#2b7ea1" opacity="0.65"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game-screen" class="hidden">
+    <header class="hud">
+      <div class="hud-left">
+        <button type="button" class="btn btn-ghost" id="btn-home" title="Ana ekran">🏠 Ana Ekran</button>
+        <span class="hud-title" id="hud-level-title">1. Seviye: Şehirler</span>
+      </div>
+      <div class="hud-center">
+        <div class="progress-wrap">
+          <span id="progress-text">0/7</span>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <span class="score-val">⭐ <span id="score-text">0</span></span>
+      </div>
+      <div class="hud-right">
+        <button type="button" class="btn btn-soft" id="btn-switch-level">2. Seviye</button>
+        <button type="button" class="btn btn-ghost" id="btn-restart" title="Yeniden başlat">↻</button>
+        <button type="button" class="btn btn-ghost" id="btn-mute-game">🔊 Sesi Kapat</button>
+      </div>
+    </header>
+
+    <main class="map-stage">
+      <svg id="turkey-map" viewBox="0 0 1000 525" role="img" aria-label="Türkiye haritası üzerinde Millî Mücadele rotası"></svg>
+    </main>
+
+    <div class="feedback-bar" id="feedback-bar" role="status" aria-live="polite">
+      <span id="feedback-icon" style="font-size:1.2rem">ℹ️</span>
+      <div>
+        <div class="feedback-title" id="feedback-title">Hazır mısın?</div>
+        <div class="feedback-msg" id="feedback-msg">Kartları haritadaki doğru numaraya sürükle ya da dokunarak yerleştir.</div>
+      </div>
+    </div>
+
+    <section class="tray">
+      <div class="tray-head">
+        <span id="tray-prompt">Şehir kartını sürükle veya seçip haritadaki doğru numaraya dokun:</span>
+        <button type="button" class="btn btn-ghost hidden" id="btn-clear-sel" style="color:var(--crimson)">Seçimi bırak</button>
+      </div>
+      <div id="cards-container" class="cards-city"></div>
+    </section>
+  </section>
+
+  <!-- LEVEL 1 COMPLETE MODAL -->
+  <div id="modal-level1" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="font-size:3rem;margin-bottom:6px">🎉</div>
+      <h2>Harikasın! 1. Seviye Tamamlandı</h2>
+      <p>İstanbul’dan Ankara’ya 7 durağın hepsini doğru yerleştirdin. Şimdi sıra tarihi olayları eşleştirmekte!</p>
+      <div class="score-strip">
+        <span class="score-val">⭐ <span id="l1-score">0</span> puan</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="btn-next-level">2. Seviyeye Geç →</button>
+        <button type="button" class="btn btn-soft" id="btn-replay-l1">1. Seviyeyi Tekrarla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY MEDAL MODAL -->
+  <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <svg viewBox="0 0 160 180" width="142" height="160" style="margin:0 auto 4px;display:block" aria-hidden="true">
+        <polygon points="44,6 76,6 68,80 42,68 34,76" fill="#c8102e"/>
+        <polygon points="116,6 84,6 92,80 118,68 126,76" fill="#c8102e"/>
+        <polygon points="56,6 62,6 56,74 50,72" fill="#fff" opacity="0.88"/>
+        <polygon points="104,6 98,6 104,74 110,72" fill="#fff" opacity="0.88"/>
+        <rect x="64" y="60" width="32" height="10" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+        <circle cx="80" cy="112" r="54" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+        <circle cx="80" cy="112" r="46" fill="#c8102e" stroke="#fef3c7" stroke-width="3"/>
+        <circle cx="74" cy="112" r="22" fill="#fff"/>
+        <circle cx="80" cy="112" r="17.5" fill="#c8102e"/>
+        <polygon fill="#fff" transform="translate(103,112) rotate(-18) scale(3.7)" points="0,-3 0.85,-0.95 3,-0.95 1.28,0.45 1.9,2.6 0,1.25 -1.9,2.6 -1.28,0.45 -3,-0.95 -0.85,-0.95"/>
+        <rect x="34" y="150" width="92" height="22" rx="11" fill="#c8102e" stroke="#fef3c7" stroke-width="2"/>
+        <text x="80" y="165" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="0.8">BAŞARI MADALYASI</text>
+      </svg>
+      <h2>Tebrikler! Millî Mücadele Yolculuğunu Tamamladın</h2>
+      <p>İstanbul’dan Ankara’ya uzanan tarihi rotayı ve tüm olayları başarıyla eşleştirdin.</p>
+      <div class="score-strip">
+        <span id="victory-stars" style="font-size:1.5rem">⭐⭐⭐</span>
+        <span style="color:#cbb692">|</span>
+        <span class="score-val" style="color:var(--crimson)"><span id="victory-score">0</span> puan</span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="btn-play-again">↻ Tekrar Oyna</button>
+        <button type="button" class="btn btn-soft" id="btn-victory-l1">1. Seviyeye Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drag-ghost" class="hidden"></div>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const proj = (lat, lon) => [
+        Math.round((42 + (lon - 25.5) * 47.0) * 10) / 10,
+        Math.round((62 + (42.6 - lat) * 60.4) * 10) / 10,
+      ];
+      const poly = (pts) =>
+        pts.map(([la, lo], i) => {
+          const [x, y] = proj(la, lo);
+          return `${i === 0 ? "M" : "L"} ${x} ${y}`;
+        }).join(" ") + " Z";
+
+      const THRACE = poly([
+        [41.98,28.02],[41.63,28.10],[41.40,28.48],[41.32,28.74],[41.22,29.10],[41.01,28.99],
+        [40.98,28.70],[41.04,28.20],[40.97,27.51],[40.66,27.08],[40.35,26.64],[40.05,26.20],
+        [40.28,26.22],[40.55,26.78],[40.63,26.40],[40.72,26.08],[40.95,26.32],[41.35,26.62],
+        [41.68,26.55],[41.80,26.80],[41.97,27.22],[42.02,27.62]
+      ]);
+      const ANATOLIA = poly([
+        [41.22,29.16],[41.18,29.61],[41.20,30.26],[41.11,30.72],[41.09,31.12],[41.28,31.42],
+        [41.45,31.79],[41.62,32.15],[41.76,32.39],[41.90,32.99],[41.99,33.76],[41.98,34.42],
+        [42.10,34.95],[42.00,35.16],[41.76,35.42],[41.74,35.95],[41.32,36.28],[41.29,36.42],
+        [41.38,36.74],[41.15,37.28],[41.00,37.88],[40.92,38.39],[41.02,39.12],[41.00,39.72],
+        [40.96,40.15],[41.04,40.54],[41.24,41.05],[41.52,41.55],[41.45,42.15],[41.52,42.85],
+        [41.26,43.30],[41.02,43.52],[40.58,43.72],[40.18,43.58],[39.96,44.18],[39.67,44.78],
+        [39.38,44.28],[38.88,44.32],[38.45,44.36],[37.90,44.30],[37.45,44.72],[37.16,44.76],
+        [37.25,44.10],[37.26,43.55],[37.18,42.80],[37.14,42.34],[37.07,41.22],[36.96,40.65],
+        [36.85,40.05],[36.71,38.95],[36.82,38.01],[36.68,37.12],[36.55,36.60],[36.12,36.42],
+        [35.84,36.12],[36.08,35.95],[36.52,35.98],[36.83,36.18],[36.76,35.79],[36.56,35.42],
+        [36.78,34.62],[36.52,34.18],[36.22,33.86],[36.02,32.83],[36.24,32.34],[36.54,32.00],
+        [36.79,31.38],[36.88,30.70],[36.56,30.52],[36.29,30.15],[36.20,29.63],[36.45,29.18],
+        [36.68,29.06],[36.74,28.55],[36.68,27.95],[36.72,27.45],[36.92,27.78],[37.02,28.26],
+        [37.04,27.68],[37.04,27.26],[37.42,27.25],[37.86,27.26],[38.18,26.82],[38.30,26.30],
+        [38.58,26.42],[38.45,27.14],[38.68,26.78],[39.04,26.85],[39.32,26.68],[39.55,26.90],
+        [39.48,26.07],[39.88,26.18],[40.15,26.41],[40.36,26.92],[40.36,27.65],[40.48,27.84],
+        [40.37,28.22],[40.38,28.88],[40.44,29.16],[40.66,29.32],[40.76,29.92],[40.82,29.32],[41.00,29.02]
+      ]);
+      const LAKE_VAN = poly([[38.88,42.75],[38.94,43.36],[38.68,43.28],[38.46,43.22],[38.38,42.68],[38.46,42.26],[38.72,42.42]]);
+      const LAKE_TUZ = poly([[39.05,33.24],[39.02,33.50],[38.72,33.62],[38.48,33.48],[38.62,33.22],[38.86,33.16]]);
+      const CYPRUS = poly([[35.68,34.56],[35.42,33.92],[35.34,33.12],[35.12,32.30],[34.72,32.42],[34.62,33.04],[34.96,33.68],[35.02,34.06],[35.24,33.98]]);
+
+      const STOPS = [
+        { id: 1, city: "İstanbul", date: "16 Mayıs 1919", x: 205, y: 158, dx: 0, dy: 42, anchor: "middle",
+          eventText: "19 Mayıs yolculuğu için Bandırma Vapuru ile yola çıkıldı.",
+          info: "Atatürk ve silah arkadaşları 16 Mayıs 1919’da İstanbul’dan Bandırma Vapuru ile yola çıktı.",
+          cityHint: "Burası yolculuğun başlangıç noktası olan 1 numaralı durak. Boğaz’ın kıyısına bakalım!",
+          eventHint: "Bu olay ilk duraklardan biri miydi? Bandırma Vapuru’nun yola çıktığı numaraya tekrar göz atalım!" },
+        { id: 2, city: "Samsun", date: "19 Mayıs 1919", x: 551, y: 135, dx: 0, dy: -36, anchor: "middle",
+          eventText: "19 Mayıs 1919'da Millî Mücadele başlatıldı.",
+          info: "19 Mayıs 1919’da Bandırma Vapuru Samsun’a ulaştı ve Millî Mücadele meşalesi yakıldı!",
+          cityHint: "Bandırma Vapuru Karadeniz’i aşarak 2 numaralı bu kıyı şehrine ulaştı.",
+          eventHint: "Millî Mücadele’nin 19 Mayıs 1919’da başladığı Karadeniz kıyısındaki 2 numaralı durak hangisiydi?" },
+        { id: 3, city: "Havza", date: "28 Mayıs 1919", x: 486, y: 192, dx: -34, dy: 5, anchor: "end",
+          eventText: "Yayımlanan genelge ile işgallere karşı mitingler yapılması istendi.",
+          info: "Havza Genelgesi ile yurdun her yerinde işgallere karşı barışçıl mitingler yapılması istendi.",
+          cityHint: "Samsun’dan hemen sonra ulaşılan 3 numaralı durak, Samsun’un hemen güneybatısındadır.",
+          eventHint: "İşgallere karşı mitingler yapılmasını isteyen genelge hangi 3 numaralı durakta yayımlanmıştı?" },
+        { id: 4, city: "Amasya", date: "22 Haziran 1919", x: 546, y: 232, dx: 0, dy: 42, anchor: "middle",
+          eventText: "Yayımlanan genelge ile halka kurtuluş yolu anlatıldı.",
+          info: "Amasya Genelgesi’nde “Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır” denildi.",
+          cityHint: "Havza’nın hemen güneyindeki 4 numaralı durak, kurtuluş yolunun duyurulduğu şehirdir.",
+          eventHint: "Halka kurtuluş yolunu anlatan ünlü genelge 4 numaralı şehirde yayımlandı. Bir daha bakalım!" },
+        { id: 5, city: "Erzurum", date: "23 Temmuz 1919", x: 783, y: 222, dx: 0, dy: 42, anchor: "middle",
+          eventText: "Kongrede vatanın bölünmez bir bütün olduğu vurgulandı.",
+          info: "Erzurum Kongresi’nde “Millî sınırlar içinde vatan bir bütündür, parçalanamaz” kararı alındı.",
+          cityHint: "Yolculuğun en doğusundaki 5 numaralı durak, Doğu Anadolu’da yer alır.",
+          eventHint: "Vatanın bölünmez bir bütün olduğu kongre Doğu Anadolu’daki 5 numaralı şehirde toplandı!" },
+        { id: 6, city: "Sivas", date: "4 Eylül 1919", x: 616, y: 288, dx: 0, dy: 42, anchor: "middle",
+          eventText: "Kongrede millî cemiyetler tek çatı altında birleştirildi.",
+          info: "Sivas Kongresi ile yurdun dört bir yanındaki millî cemiyetler tek çatı altında toplandı.",
+          cityHint: "Erzurum’dan batıya dönerken uğranan 6 numaralı durak İç Anadolu’nun doğusundadır.",
+          eventHint: "Millî cemiyetlerin tek çatı altında birleştirildiği kongre 6 numaralı şehirde yapıldı!" },
+        { id: 7, city: "Ankara", date: "23 Nisan 1920", x: 386, y: 230, dx: -34, dy: 6, anchor: "end",
+          eventText: "23 Nisan 1920'de Büyük Millet Meclisi açıldı, Millî Mücadele'nin merkezi oldu.",
+          info: "23 Nisan 1920’de TBMM açıldı; Ankara Millî Mücadele’nin kalbi ve yönetim merkezi oldu!",
+          cityHint: "İç Anadolu’nun ortasındaki 7 numaralı son durak, ülkemizin başkentidir.",
+          eventHint: "Büyük Millet Meclisi’nin 23 Nisan 1920’de açıldığı son durak olan 7 numaralı şehre bakalım!" }
+      ];
+
+      const SEA_P0 = { x: 205, y: 146 }, SEA_P1 = { x: 235, y: 42 }, SEA_P2 = { x: 472, y: 18 }, SEA_P3 = { x: 551, y: 115 };
+      const ROUTES = [
+        { from: 1, to: 2, sea: true, d: `M ${SEA_P0.x} ${SEA_P0.y} C ${SEA_P1.x} ${SEA_P1.y}, ${SEA_P2.x} ${SEA_P2.y}, ${SEA_P3.x} ${SEA_P3.y}` },
+        { from: 2, to: 3, d: "M 541 151 Q 515 162 496 178" },
+        { from: 3, to: 4, d: "M 502 204 Q 518 222 532 227" },
+        { from: 4, to: 5, d: "M 562 222 Q 666 170 765 212" },
+        { from: 5, to: 6, d: "M 768 236 Q 704 294 634 289" },
+        { from: 6, to: 7, d: "M 596 293 Q 486 318 400 245" }
+      ];
+
+      function seaPt(t) {
+        const u = 1 - t;
+        const x = u*u*u*SEA_P0.x + 3*u*u*t*SEA_P1.x + 3*u*t*t*SEA_P2.x + t*t*t*SEA_P3.x;
+        const y = u*u*u*SEA_P0.y + 3*u*u*t*SEA_P1.y + 3*u*t*t*SEA_P2.y + t*t*t*SEA_P3.y;
+        const dx = 3*u*u*(SEA_P1.x-SEA_P0.x) + 6*u*t*(SEA_P2.x-SEA_P1.x) + 3*t*t*(SEA_P3.x-SEA_P2.x);
+        const dy = 3*u*u*(SEA_P1.y-SEA_P0.y) + 6*u*t*(SEA_P2.y-SEA_P1.y) + 3*t*t*(SEA_P3.y-SEA_P2.y);
+        return { x, y, angle: Math.max(-22, Math.min(22, (Math.atan2(dy, dx) * 180 / Math.PI) * 0.45)) };
+      }
+
+      // Web Audio API Synthesizer
+      let audioCtx = null, muted = false;
+      function getCtx() {
+        if (muted) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+      function playNotes(list, type = "triangle", vol = 0.17) {
+        const c = getCtx(); if (!c) return;
+        const now = c.currentTime;
+        list.forEach(([f, t, d]) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, now + t);
+          g.gain.setValueAtTime(0.0001, now + t);
+          g.gain.exponentialRampToValueAtTime(vol, now + t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
+          o.connect(g); g.connect(c.destination);
+          o.start(now + t); o.stop(now + t + d + 0.04);
+        });
+      }
+      const sfxCorrect = () => playNotes([[523.25,0,0.3],[659.25,0.08,0.3],[783.99,0.16,0.36]]);
+      const sfxWrong = () => playNotes([[290,0,0.18],[235,0.11,0.22]], "sine", 0.14);
+      const sfxShip = () => playNotes([[220,0,0.6],[277.18,0,0.6]], "triangle", 0.08);
+      const sfxLevelDone = () => playNotes([[523.25,0,0.18],[587.33,0.15,0.18],[659.25,0.3,0.18],[783.99,0.46,0.3],[659.25,0.74,0.16],[1046.5,0.9,0.55]]);
+      const sfxVictory = () => playNotes([[392,0,0.15],[523.25,0.14,0.16],[659.25,0.28,0.16],[783.99,0.42,0.26],[659.25,0.66,0.14],[783.99,0.8,0.26],[1046.5,1.06,0.72]]);
+
+      // Confetti
+      function launchConfetti(ms = 4200) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const colors = ["#C8102E","#F59E0B","#FFFFFF","#0D8A6A","#38BDF8"];
+        const parts = [];
+        const burst = (ox, oy, n) => {
+          for (let i = 0; i < n; i++) {
+            const a = -Math.PI/2 + (Math.random()-0.5)*1.45, sp = 5 + Math.random()*10;
+            parts.push({ x: ox, y: oy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2, w: 7+Math.random()*6, h: 4+Math.random()*5, c: colors[Math.floor(Math.random()*colors.length)], r: Math.random()*6, vr: (Math.random()-0.5)*0.22, life: 1 });
+          }
+        };
+        burst(canvas.width*0.25, canvas.height*0.65, 65);
+        burst(canvas.width*0.75, canvas.height*0.65, 65);
+        setTimeout(() => burst(canvas.width*0.5, canvas.height*0.48, 75), 500);
+        const start = performance.now();
+        function frame(now) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = parts.length-1; i >= 0; i--) {
+            const p = parts[i];
+            p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.vx *= 0.99; p.r += p.vr; p.life -= 0.0045;
+            if (p.y > canvas.height+25 || p.life <= 0) { parts.splice(i,1); continue; }
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, Math.min(1, p.life*1.4));
+            ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+          }
+          if (parts.length > 0 && now - start < ms + 1200) requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      // Game State
+      let startLevelChoice = 1;
+      let level = 1;
+      let matched = new Set();
+      let mistakes = {};
+      let totalMistakes = 0;
+      let score = 0;
+      let deck = [];
+      let selectedCardId = null;
+      let hoveredStopId = null;
+      let shipDocked = false;
+      let shipT = 0.08;
+      let dragInfo = null;
+
+      const svg = document.getElementById("turkey-map");
+      const ghost = document.getElementById("drag-ghost");
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function renderMap() {
+        const ship = seaPt(shipT);
+        const routeSvg = ROUTES.map(r => {
+          const active = matched.has(r.from) && matched.has(r.to);
+          return `
+            <path d="${r.d}" fill="none" stroke="${r.sea ? "#2b7ea1" : "#7f6d53"}" stroke-width="${r.sea ? 3.5 : 3}" stroke-dasharray="${r.sea ? "8 7" : "6 6"}" opacity="${active ? 0.2 : 0.58}" stroke-linecap="round" marker-end="${active ? "" : "url(#arrM)"}"/>
+            ${active ? `<path d="${r.d}" fill="none" stroke="#f59e0b" stroke-width="6.5" opacity="0.32" stroke-linecap="round"/>
+            <path d="${r.d}" fill="none" stroke="#c8102e" stroke-width="3.8" stroke-dasharray="10 6" class="dash-flow" stroke-linecap="round" marker-end="url(#arrA)"/>` : ""}
+          `;
+        }).join("");
+
+        const nodesSvg = STOPS.map(s => {
+          const done = matched.has(s.id);
+          const hover = hoveredStopId === s.id && !done;
+          const awaitTap = selectedCardId !== null && !done;
+          const showLabel = level === 2 || done;
+          return `
+            <g transform="translate(${s.x},${s.y})" data-stop="${s.id}" style="cursor:${done || awaitTap ? "pointer" : "default"}">
+              <circle r="40" fill="transparent"/>
+              ${(hover || awaitTap) ? `<circle r="${hover ? 31 : 27}" fill="${hover ? "#fde68a" : "#fef3c7"}" fill-opacity="0.5" stroke="${hover ? "#d97706" : "#c8102e"}" stroke-width="2.5" ${hover ? "" : 'stroke-dasharray="4 3"'}/>` : ""}
+              <circle r="${hover ? 24 : 21.5}" fill="${done ? "#0d8a6a" : hover ? "#fffbeb" : "#fff"}" stroke="${done ? "#fff" : hover ? "#d97706" : "#c8102e"}" stroke-width="3.2"/>
+              <text y="6.5" font-family="Baloo 2, Nunito, sans-serif" font-size="19" font-weight="800" text-anchor="middle" fill="${done ? "#fff" : hover ? "#b45309" : "#c8102e"}">${s.id}</text>
+              ${done ? `<g transform="translate(15,-15)"><circle r="8.5" fill="#f59e0b" stroke="#fff" stroke-width="1.8"/><path d="M-3.5 0.2 L-1 2.7 L3.8 -2.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>` : ""}
+              ${showLabel ? `
+                <g transform="translate(${s.dx},${s.dy})">
+                  <text font-size="14.5" font-weight="800" text-anchor="${s.anchor}" stroke="#faf2e1" stroke-width="4.5" stroke-linejoin="round" fill="#faf2e1">${s.city}</text>
+                  <text font-size="14.5" font-weight="800" text-anchor="${s.anchor}" fill="${done ? "#0b664f" : "#1e293b"}">${s.city}</text>
+                  ${level === 2 && done ? `<text y="14" font-size="10.5" font-weight="700" text-anchor="${s.anchor}" stroke="#faf2e1" stroke-width="3.5" fill="#526071">${s.date}</text><text y="14" font-size="10.5" font-weight="700" text-anchor="${s.anchor}" fill="#526071">${s.date}</text>` : ""}
+                </g>` : ""}
+            </g>`;
+        }).join("");
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cce7f6"/><stop offset="100%" stop-color="#c5e2f2"/></linearGradient>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#faf2e1"/><stop offset="100%" stop-color="#e8d5b0"/></linearGradient>
+            <marker id="arrM" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1.2 L9 5 L0 8.8 z" fill="#7a6850" opacity="0.72"/></marker>
+            <marker id="arrA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#c8102e"/></marker>
+          </defs>
+          <rect width="1000" height="525" fill="url(#sg)"/>
+          <g fill="#2d6384" font-family="Baloo 2, sans-serif" font-weight="700" letter-spacing="2.2" opacity="0.72">
+            <text x="645" y="96" font-size="14" text-anchor="middle">KARADENİZ</text>
+            <text x="148" y="198" font-size="9.5" text-anchor="middle">MARMARA</text>
+            <text x="58" y="330" font-size="12" text-anchor="middle" transform="rotate(-76 58 330)">EGE DENİZİ</text>
+            <text x="392" y="482" font-size="14" text-anchor="middle">AKDENİZ</text>
+          </g>
+          <path d="${CYPRUS}" fill="#e7e1d4" stroke="#b9a88e" stroke-width="1.2" opacity="0.8"/>
+          <g fill="none" stroke="#eef8fd" stroke-width="9" stroke-linejoin="round" opacity="0.65"><path d="${THRACE}"/><path d="${ANATOLIA}"/></g>
+          <path d="${THRACE}" fill="url(#lg)" stroke="#9f8964" stroke-width="2" stroke-linejoin="round"/>
+          <path d="${ANATOLIA}" fill="url(#lg)" stroke="#9f8964" stroke-width="2" stroke-linejoin="round"/>
+          <path d="${LAKE_VAN}" fill="#b8ddf0" stroke="#7da8c2" stroke-width="1.2"/>
+          <path d="${LAKE_TUZ}" fill="#cbe5f4" stroke="#8bb2c9" stroke-width="1.1"/>
+          <g transform="translate(118,438)" opacity="0.9">
+            <circle r="24" fill="#faf6ee" fill-opacity="0.85" stroke="#b9a480" stroke-width="1.4"/>
+            <polygon points="0,-16 4,0 -4,0" fill="#c8102e"/>
+            <polygon points="0,16 4,0 -4,0" fill="#334155"/>
+            <polygon points="15,0 0,3.5 0,-3.5" fill="#7a6850"/>
+            <polygon points="-15,0 0,3.5 0,-3.5" fill="#b9a480"/>
+            <text y="-28" font-size="10" font-weight="800" fill="#c8102e" text-anchor="middle">K</text>
+            <text y="36" font-size="8.5" font-weight="700" fill="#526071" text-anchor="middle">G</text>
+            <text x="31" y="3.5" font-size="8.5" font-weight="700" fill="#526071" text-anchor="middle">D</text>
+            <text x="-31" y="3.5" font-size="8.5" font-weight="700" fill="#526071" text-anchor="middle">B</text>
+          </g>
+          <text x="362" y="42" font-size="11.5" font-weight="800" fill="#0d6e8f" text-anchor="middle">Bandırma Vapuru Deniz Yolu</text>
+          ${routeSvg}
+          <g id="ship-group" transform="translate(${ship.x},${ship.y}) rotate(${ship.angle})" style="pointer-events:none">
+            <g class="ship-rock">
+              <path d="M-22 10 Q-12 14 -2 10 T18 10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="-6" cy="-16" r="3.4" fill="#fff" opacity="0.8" class="smoke-1"/>
+              <circle cx="-11" cy="-21" r="4.2" fill="#e2e8f0" opacity="0.65" class="smoke-2"/>
+              <line x1="7" y1="-2" x2="7" y2="-16" stroke="#473322" stroke-width="1.6"/>
+              <polygon points="7,-16 17,-13 7,-10" fill="#c8102e"/>
+              <rect x="-5" y="-14" width="6.5" height="10" rx="1" fill="#334155" stroke="#1e293b" stroke-width="0.9"/>
+              <rect x="-5" y="-10" width="6.5" height="3" fill="#d97706"/>
+              <rect x="-13" y="-5" width="18" height="7" rx="1.5" fill="#fffdf8" stroke="#64748b" stroke-width="1"/>
+              <path d="M-18 1 L16 1 C18.5 1 20 2 21 3 L15 9 L-15 9 L-18 1 Z" fill="#263547" stroke="#131c26" stroke-width="1"/>
+              <line x1="-16.5" y1="4.5" x2="18.2" y2="4.5" stroke="#c8102e" stroke-width="1.4"/>
+            </g>
+          </g>
+          ${nodesSvg}
+        `;
+
+        svg.querySelectorAll("[data-stop]").forEach(el => {
+          el.addEventListener("click", () => {
+            const id = parseInt(el.getAttribute("data-stop"), 10);
+            const stop = STOPS.find(s => s.id === id);
+            if (!stop) return;
+            if (matched.has(id)) {
+              setFeedback("info", `${stop.id}. Durak: ${stop.city} · ${stop.date}`, stop.info);
+            } else if (selectedCardId !== null) {
+              attemptMatch(selectedCardId, id);
+            }
+          });
+        });
+      }
+
+      function animateShip() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          shipT = 0.94; renderMap(); return;
+        }
+        const start = performance.now(), dur = 2100;
+        function step(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+          shipT = 0.06 + (0.94 - 0.06) * e;
+          const sg = document.getElementById("ship-group");
+          if (sg) {
+            const sp = seaPt(shipT);
+            sg.setAttribute("transform", `translate(${sp.x},${sp.y}) rotate(${sp.angle})`);
+          }
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function setFeedback(type, title, msg) {
+        const bar = document.getElementById("feedback-bar");
+        bar.className = "feedback-bar" + (type === "success" ? " success" : type === "hint" ? " hint" : "");
+        document.getElementById("feedback-icon").textContent = type === "success" ? "✅" : type === "hint" ? "💡" : "ℹ️";
+        document.getElementById("feedback-title").textContent = title;
+        document.getElementById("feedback-msg").textContent = msg;
+      }
+
+      function updateHud() {
+        document.getElementById("hud-level-title").textContent = level === 1 ? "1. Seviye: Şehirler" : "2. Seviye: Tarihi Olaylar";
+        document.getElementById("btn-switch-level").textContent = level === 1 ? "2. Seviye" : "1. Seviye";
+        document.getElementById("progress-text").textContent = `${matched.size}/7`;
+        document.getElementById("progress-fill").style.width = `${Math.round((matched.size/7)*100)}%`;
+        document.getElementById("score-text").textContent = String(score);
+        document.getElementById("btn-clear-sel").classList.toggle("hidden", selectedCardId === null);
+      }
+
+      function renderCards() {
+        const box = document.getElementById("cards-container");
+        box.className = level === 1 ? "cards-city" : "cards-event";
+        const rem = deck.filter(s => !matched.has(s.id));
+        document.getElementById("tray-prompt").textContent = rem.length
+          ? (level === 1 ? "Şehir kartını sürükle veya seçip haritadaki doğru numaraya dokun:" : "Olay kartını sürükle veya seçip haritadaki doğru şehre dokun:")
+          : "Tüm kartlar başarıyla yerleştirildi!";
+        box.innerHTML = "";
+        rem.forEach(s => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `drag-card ${level === 1 ? "city" : "event"}${selectedCardId === s.id ? " selected" : ""}`;
+          btn.dataset.cardId = String(s.id);
+          btn.textContent = level === 1 ? `📍 ${s.city}` : s.eventText;
+          btn.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0 && e.pointerType === "mouse") return;
+            dragInfo = { id: s.id, startX: e.clientX, startY: e.clientY, pointerId: e.pointerId, moved: false, el: btn };
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function findNearestStop(clientX, clientY) {
+        const ctm = svg.getScreenCTM(); if (!ctm) return null;
+        const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY;
+        const sp = pt.matrixTransform(ctm.inverse());
+        let best = null, bestD = 54;
+        STOPS.forEach(s => {
+          if (matched.has(s.id)) return;
+          const d = Math.hypot(sp.x - s.x, sp.y - s.y);
+          if (d < bestD) { bestD = d; best = s.id; }
+        });
+        return best;
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+        const dist = Math.hypot(e.clientX - dragInfo.startX, e.clientY - dragInfo.startY);
+        if (!dragInfo.moved && dist > 8) {
+          dragInfo.moved = true;
+          dragInfo.el.classList.add("dragging");
+          const s = STOPS.find(x => x.id === dragInfo.id);
+          ghost.textContent = level === 1 ? `📍 ${s.city}` : s.eventText;
+          ghost.className = level === 1 ? "city" : "";
+        }
+        if (dragInfo.moved) {
+          ghost.style.left = `${e.clientX}px`;
+          ghost.style.top = `${e.clientY}px`;
+          const near = findNearestStop(e.clientX, e.clientY);
+          if (near !== hoveredStopId) { hoveredStopId = near; renderMap(); }
+        }
+      }, { passive: true });
+
+      window.addEventListener("pointerup", (e) => {
+        if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+        const info = dragInfo; dragInfo = null;
+        ghost.classList.add("hidden");
+        info.el.classList.remove("dragging");
+        if (info.moved) {
+          const target = findNearestStop(e.clientX, e.clientY);
+          hoveredStopId = null;
+          if (target !== null) attemptMatch(info.id, target);
+          else renderMap();
+        } else {
+          selectedCardId = selectedCardId === info.id ? null : info.id;
+          updateHud(); renderCards(); renderMap();
+        }
+      });
+
+      window.addEventListener("pointercancel", (e) => {
+        if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+        dragInfo.el.classList.remove("dragging");
+        dragInfo = null;
+        hoveredStopId = null;
+        ghost.classList.add("hidden");
+        renderMap();
+      });
+
+      function attemptMatch(cardId, targetId) {
+        const stop = STOPS.find(s => s.id === cardId); if (!stop) return;
+        if (cardId === targetId) {
+          sfxCorrect();
+          const gained = (mistakes[cardId] || 0) === 0 ? 120 : 100;
+          score += gained;
+          matched.add(cardId);
+          selectedCardId = null;
+          const sailNow = level === 1 && matched.has(1) && matched.has(2) && !shipDocked;
+          if (sailNow) {
+            shipDocked = true;
+            setFeedback("success", `Harika! Bandırma Vapuru Samsun’a doğru yola çıktı! (+${gained} puan)`, stop.info);
+            setTimeout(sfxShip, 160);
+          } else {
+            setFeedback("success", `${stop.id}. Durak: ${stop.city} · ${stop.date} (+${gained} puan)`, stop.info);
+          }
+          updateHud(); renderCards(); renderMap();
+          if (sailNow) animateShip();
+
+          if (matched.size === 7) {
+            if (level === 1) {
+              setTimeout(() => {
+                sfxLevelDone();
+                launchConfetti(3000);
+                document.getElementById("l1-score").textContent = String(score);
+                document.getElementById("modal-level1").classList.remove("hidden");
+              }, sailNow ? 2000 : 600);
+            } else {
+              const stars = totalMistakes <= 2 ? 3 : totalMistakes <= 6 ? 2 : 1;
+              setTimeout(() => {
+                sfxVictory();
+                launchConfetti(5200);
+                document.getElementById("victory-stars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+                document.getElementById("victory-score").textContent = String(score);
+                document.getElementById("modal-victory").classList.remove("hidden");
+              }, 600);
+            }
+          }
+        } else {
+          sfxWrong();
+          totalMistakes++;
+          mistakes[cardId] = (mistakes[cardId] || 0) + 1;
+          setFeedback("hint", "Tekrar deneyelim! Küçük bir ipucu:", level === 1 ? stop.cityHint : stop.eventHint);
+          const el = document.querySelector(`[data-card-id="${cardId}"]`);
+          if (el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+          renderMap();
+        }
+      }
+
+      function startLevel(lvl, keepScore = false) {
+        level = lvl;
+        matched = new Set();
+        mistakes = {};
+        if (!keepScore) { score = 0; totalMistakes = 0; }
+        selectedCardId = null;
+        hoveredStopId = null;
+        shipDocked = lvl === 2;
+        shipT = lvl === 2 ? 0.94 : 0.08;
+        deck = shuffle(STOPS);
+        document.getElementById("modal-level1").classList.add("hidden");
+        document.getElementById("modal-victory").classList.add("hidden");
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("game-screen").classList.remove("hidden");
+        setFeedback("info",
+          lvl === 1 ? "1. Seviye: Şehirleri Rotaya Yerleştir" : "2. Seviye: Tarihi Olayları Eşleştir",
+          lvl === 1 ? "Aşağıdaki şehir kartlarını haritadaki doğru numaralı daireye sürükle ya da dokunarak yerleştir." : "Tarihi olay kartlarını haritada yazılı olan doğru şehrin üzerine sürükle ya da dokunarak eşleştir."
+        );
+        updateHud(); renderCards(); renderMap();
+      }
+
+      function syncMuteButtons() {
+        document.getElementById("btn-mute-start").textContent = muted ? "🔇 Ses Kapalı" : "🔊 Ses Açık";
+        document.getElementById("btn-mute-game").textContent = muted ? "🔇 Sesi Aç" : "🔊 Sesi Kapat";
+      }
+
+      document.querySelectorAll("[data-start-level]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-start-level]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          startLevelChoice = parseInt(btn.dataset.startLevel, 10);
+        });
+      });
+      document.getElementById("btn-start").addEventListener("click", () => startLevel(startLevelChoice, false));
+      document.getElementById("btn-home").addEventListener("click", () => {
+        document.getElementById("game-screen").classList.add("hidden");
+        document.getElementById("start-screen").classList.remove("hidden");
+      });
+      document.getElementById("btn-switch-level").addEventListener("click", () => startLevel(level === 1 ? 2 : 1, false));
+      document.getElementById("btn-restart").addEventListener("click", () => startLevel(level, false));
+      document.getElementById("btn-clear-sel").addEventListener("click", () => { selectedCardId = null; updateHud(); renderCards(); renderMap(); });
+      document.getElementById("btn-mute-start").addEventListener("click", () => { muted = !muted; syncMuteButtons(); });
+      document.getElementById("btn-mute-game").addEventListener("click", () => { muted = !muted; syncMuteButtons(); });
+      document.getElementById("btn-next-level").addEventListener("click", () => startLevel(2, true));
+      document.getElementById("btn-replay-l1").addEventListener("click", () => startLevel(1, false));
+      document.getElementById("btn-play-again").addEventListener("click", () => startLevel(1, false));
+      document.getElementById("btn-victory-l1").addEventListener("click", () => startLevel(1, false));
+    })();
+  </script>
+</body>
+</html>
